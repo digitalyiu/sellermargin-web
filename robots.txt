@@ -10,3 +10,5 @@ User-agent: ClaudeBot
 Allow: /
 User-agent: Google-Extended
 Allow: /
+
+Sitemap: https://digitalyiu.github.io/sellermargin-web/sitemap.xml

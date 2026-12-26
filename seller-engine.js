@@ -91,7 +91,8 @@
    * 2) RFC-4180 Compliant CSV Line Parser (handles quoted commas)
    */
   function parseCsvText(csvText) {
-    const lines = String(csvText || "")
+    const cleanText = String(csvText || "").replace(/^\uFEFF/, "");
+    const lines = cleanText
       .replace(/\r\n/g, "\n")
       .replace(/\r/g, "\n")
       .split("\n")
@@ -122,7 +123,7 @@
       return cells;
     }
 
-    const headers = splitRow(lines[0]).map((h) => h.toLowerCase());
+    const headers = splitRow(lines[0]).map((h) => h.replace(/^\uFEFF/, "").toLowerCase().replace(/\s+/g, "_"));
     const records = [];
     for (let i = 1; i < lines.length; i++) {
       const vals = splitRow(lines[i]);
@@ -136,9 +137,12 @@
   }
 
   function parseMoney(raw) {
-    const cleaned = String(raw ?? "").replace(/[$,\s]/g, "");
+    const str = String(raw ?? "").trim();
+    const isParenNeg = /^\(.*\)$/.test(str);
+    const cleaned = str.replace(/[()$,\s]/g, "");
     const num = Number(cleaned);
-    return Number.isFinite(num) ? num : 0;
+    if (!Number.isFinite(num)) return 0;
+    return isParenNeg ? -Math.abs(num) : num;
   }
 
   function pickField(row, candidates) {
@@ -166,13 +170,13 @@
     let shipping = 0; // Line 27a (Postage & fulfillment)
 
     for (const r of rows) {
-      grossReceipts += Math.abs(pickField(r, ["gross_sales", "gross", "order_total", "revenue", "sales", "subtotal"]));
-      returnsAllowances += Math.abs(pickField(r, ["refund", "return", "chargeback"]));
+      grossReceipts += Math.abs(pickField(r, ["gross_sales", "order_amount", "item_total", "gross", "order_total", "revenue", "sales", "subtotal"]));
+      returnsAllowances += Math.abs(pickField(r, ["refund_amount", "refund", "return", "chargeback"]));
       cogs += Math.abs(pickField(r, ["cogs", "product_cost", "cost_of_goods", "sample_cost"]));
       advertising += Math.abs(pickField(r, ["ad_spend", "ads", "marketing", "gmv_max"]));
-      commissions += Math.abs(pickField(r, ["affiliate", "commission", "creator_fee", "offsite_ads"]));
-      platformFees += Math.abs(pickField(r, ["platform_fee", "referral_fee", "transaction_fee", "processing_fee", "fees"]));
-      shipping += Math.abs(pickField(r, ["shipping_cost", "postage", "fulfillment", "shipping_label"]));
+      commissions += Math.abs(pickField(r, ["affiliate_commission", "creator_commission", "offsite_ads_fee", "affiliate", "commission", "creator_fee", "offsite_ads"]));
+      platformFees += Math.abs(pickField(r, ["platform_fee", "total_fees", "referral_fee", "transaction_fee", "card_processing_fees", "processing_fee", "fees"]));
+      shipping += Math.abs(pickField(r, ["shipping_cost", "seller_shipping_fee", "postage", "fulfillment", "shipping_label"]));
     }
 
     grossReceipts = round2(grossReceipts);
