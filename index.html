@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SellerMargin 2027 — Free TikTok Shop, Etsy &amp; Shopify Profit Calculator + 1099-K Schedule C CSV Converter</title>
+  <meta name="description" content="Calculate your real TikTok Shop (referral + affiliate + samples), Etsy (Offsite Ads 12%/15%), and Shopify margins, and convert payout CSVs into IRS Schedule C Lines 1-31 100% locally in your browser." />
+  <link rel="canonical" href="https://digitalyiu.github.io/sellermargin-web/" />
+  <link rel="alternate" hreflang="en-US" href="https://digitalyiu.github.io/sellermargin-web/" />
+  <link rel="alternate" hreflang="en-GB" href="https://digitalyiu.github.io/sellermargin-web/" />
+  <meta property="og:site_name" content="SellerMargin" />
+  <meta property="og:title" content="SellerMargin 2027 — TikTok Shop, Etsy &amp; Shopify Profit + 1099-K Schedule C Tool" />
+  <meta property="og:description" content="100% browser-local 1099-K CSV-to-Schedule-C converter and multi-channel margin calculator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SellerMargin 2027 Profit & Schedule C Tax Engine",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web, Excel, Google Sheets",
+        "offers": [
+          { "@type": "Offer", "name": "Single-Channel 2027 Engine", "priceCurrency": "USD", "price": "39" },
+          { "@type": "Offer", "name": "Multi-Channel Pro Bundle + 1099-K Reconciler", "priceCurrency": "USD", "price": "59" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is my 1099-K gross amount much higher than my actual TikTok Shop or Etsy bank payouts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Form 1099-K Box 1a reports gross payment volume before platform referral fees, affiliate creator commissions, Etsy Offsite Ads, refunds, and shipping labels. Reporting those deductions properly on Schedule C prevents overpaying IRS taxes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-word">SellerMargin</span>
+        <span class="brand-year">2027 TAX EDITION</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#tools">Fee Calculator</a>
+        <a href="#tools">1099-K CSV Converter</a>
+        <a href="#pricing">2027 Excel Engine</a>
+      </nav>
+      <a href="#pricing" class="btn btn-cobalt btn-sm">Get 2027 Tax Engine ($39)</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="kicker">2026 / 2027 Tax Season · TikTok Shop · Etsy · Shopify · 1099-K Sellers</p>
+        <h1>Stop overpaying tax on Gross 1099-K sales — see your true profit &amp; Schedule C lines in 10 seconds.</h1>
+        <p class="hero-sub">
+          Affiliate commissions, 12%–15% Etsy Offsite Ads, refunds, and ad spend silently erase e-commerce margins. Run instant multi-channel profit checks or drop your payout CSV directly into our 100% browser-local Schedule C converter.
+        </p>
+        <div class="hero-tags">
+          <span>✓ 100% Client-Side CSV Parsing (Zero Upload)</span>
+          <span>✓ TikTok Shop 6% + Affiliate + Samples</span>
+          <span>✓ Etsy 12%/15% Offsite Ads Toggle</span>
+          <span>✓ IRS Form 1040 Schedule C Rollup</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench" id="tools">
+      <div class="container">
+        <div class="tabs" role="tablist">
+          <button type="button" id="tab-margin" class="tab-btn active">1. True Profit &amp; Break-Even ROAS Calculator</button>
+          <button type="button" id="tab-csv" class="tab-btn">2. 1099-K Payout CSV → Schedule C Converter</button>
+        </div>
+
+        <!-- TAB 1: Multi-Channel Order Margin Calculator -->
+        <div id="panel-margin" class="card">
+          <div class="card-head">
+            <h2>Multi-Channel Order Profit &amp; Break-Even ROAS</h2>
+            <span class="note">Updated for 2026–2027 platform fee schedules</span>
+          </div>
+
+          <div class="channel-pills">
+            <button type="button" id="ch-tiktok" class="ch-pill active">TikTok Shop</button>
+            <button type="button" id="ch-etsy" class="ch-pill">Etsy (+ Offsite Ads)</button>
+            <button type="button" id="ch-shopify" class="ch-pill">Shopify</button>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="field"><label for="in-price">Item Sale Price ($)</label><input id="in-price" type="number" step="0.5" min="0" value="39.99" /></div>
+                <div class="field"><label for="in-ship-charged">Shipping Charged ($)</label><input id="in-ship-charged" type="number" step="0.5" min="0" value="4.99" /></div>
+                <div class="field"><label for="in-cogs">Product COGS + Packaging ($)</label><input id="in-cogs" type="number" step="0.25" min="0" value="8.50" /></div>
+                <div class="field"><label for="in-ship-cost">Actual Shipping Label ($)</label><input id="in-ship-cost" type="number" step="0.25" min="0" value="4.60" /></div>
+                <div class="field"><label for="in-ad-cost">Paid Ad Spend / Order ($)</label><input id="in-ad-cost" type="number" step="0.5" min="0" value="5.50" /></div>
+                <div class="field"><label for="in-refund-pct">Est. Refund Rate (%)</label><input id="in-refund-pct" type="number" step="0.5" min="0" max="50" value="4" /></div>
+              </div>
+
+              <div id="wrap-tiktok-fields" class="grid-2" style="gap:10px;">
+                <div class="field"><label for="in-tt-ref">TikTok Referral Fee (%)</label><input id="in-tt-ref" type="number" step="0.5" min="0" value="6" /></div>
+                <div class="field"><label for="in-tt-aff">Affiliate Creator Comm. (%)</label><input id="in-tt-aff" type="number" step="1" min="0" value="15" /></div>
+              </div>
+
+              <div id="wrap-etsy-fields" class="field hidden">
+                <label for="in-etsy-offsite">Etsy Offsite Ads Fee</label>
+                <select id="in-etsy-offsite">
+                  <option value="0">0% (Organic / Direct Sale)</option>
+                  <option value="12" selected>12% (Mandatory &gt;$10K/yr Shop)</option>
+                  <option value="15">15% (Standard &lt;$10K/yr Shop)</option>
+                </select>
+              </div>
+
+              <div id="wrap-shopify-fields" class="field hidden">
+                <label for="in-sh-pay">Shopify Payments Rate (%)</label>
+                <input id="in-sh-pay" type="number" step="0.1" min="0" value="2.9" />
+              </div>
+
+              <div class="field">
+                <label for="in-tax-bracket">Estimated Federal Income Tax Bracket (%)</label>
+                <input id="in-tax-bracket" type="number" step="1" min="0" max="37" value="12" />
+              </div>
+            </div>
+
+            <div>
+              <div class="grid-3">
+                <div class="kpi"><div class="kpi-lbl">True Net Profit</div><div id="out-net-profit" class="kpi-val val-pos">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Net Margin %</div><div id="out-margin-pct" class="kpi-val">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Break-Even ROAS</div><div id="out-roas" class="kpi-val">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Platform &amp; Aff. Fees</div><div id="out-fees" class="kpi-val val-neg">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Est. Tax Reserve</div><div id="out-tax-reserve" class="kpi-val">—</div><div class="kpi-sub">SE + Federal</div></div>
+                <div class="kpi"><div class="kpi-lbl">Keep After Tax</div><div id="out-after-tax" class="kpi-val val-pos">—</div></div>
+              </div>
+
+              <table class="ledger-table">
+                <thead><tr><th>Order Economics Line</th><th>Amount (USD)</th></tr></thead>
+                <tbody>
+                  <tr><td>Gross Revenue (Item + Buyer Shipping)</td><td id="row-gross" class="mono">—</td></tr>
+                  <tr><td>Platform Referral / Listing / Payment Fees</td><td id="row-platform" class="mono">—</td></tr>
+                  <tr><td>Affiliate Creator / Etsy Offsite Ads Fee</td><td id="row-affiliate" class="mono">—</td></tr>
+                  <tr><td>COGS + Actual Shipping Label</td><td id="row-cogs-ship" class="mono">—</td></tr>
+                  <tr><td>Paid Ad Spend + Refund Allowance</td><td id="row-ads-refund" class="mono">—</td></tr>
+                  <tr class="total-row"><td>True Pre-Tax Net Profit per Order</td><td id="row-net" class="mono">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CSV-to-Schedule-C Converter -->
+        <div id="panel-csv" class="card hidden">
+          <div class="card-head">
+            <h2>100% Browser-Local Payout CSV → IRS Schedule C Converter</h2>
+            <span class="note">Zero files uploaded to any server · Instant CPA-ready CSV export</span>
+          </div>
+
+          <div id="csv-banner" class="highlight-banner"></div>
+
+          <div class="grid-2">
+            <div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  Upload Payout CSV
+                  <input id="csv-file" type="file" accept=".csv,text/csv" class="hidden" />
+                </label>
+                <button type="button" id="btn-load-demo" class="btn btn-outline btn-sm">Load Demo Q4 Multi-Channel CSV</button>
+                <button type="button" id="btn-export-sc" class="btn btn-cobalt btn-sm">Export Schedule C CSV</button>
+              </div>
+              <div class="field">
+                <label for="csv-tax-bracket">Federal Tax Bracket (%) for 1040-ES Estimate</label>
+                <input id="csv-tax-bracket" type="number" min="0" max="37" value="12" />
+              </div>
+              <div class="field">
+                <label for="csv-input">Paste CSV Data (columns: gross_sales, refund, cogs, platform_fee, affiliate_commission, ad_spend, shipping_cost)</label>
+                <textarea id="csv-input"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <div class="grid-3" style="margin-bottom:12px;">
+                <div class="kpi"><div class="kpi-lbl">SE Tax (15.3%)</div><div id="sc-se-tax" class="kpi-val">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Est. Federal Tax</div><div id="sc-fed-tax" class="kpi-val">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Quarterly 1040-ES</div><div id="sc-qtr-tax" class="kpi-val" style="color:var(--cobalt);">—</div></div>
+              </div>
+
+              <table class="ledger-table" style="margin-top:0;">
+                <thead><tr><th>Schedule C Line</th><th>Description</th><th>USD</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">Line 1</td><td>Gross receipts (1099-K Gross)</td><td id="sc-l1" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 2</td><td>Returns &amp; refunds</td><td id="sc-l2" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 3</td><td>Net receipts</td><td id="sc-l3" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 4</td><td>Cost of Goods Sold (COGS)</td><td id="sc-l4" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 7</td><td>Gross income</td><td id="sc-l7" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 8</td><td>Advertising (GMV Max / Ads)</td><td id="sc-l8" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 10</td><td>Affiliate &amp; Offsite Ads Commissions</td><td id="sc-l10" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 27a</td><td>Platform &amp; payment processing fees</td><td id="sc-l27f" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 27a</td><td>Shipping &amp; postage labels</td><td id="sc-l27s" class="mono">—</td></tr>
+                  <tr><td class="mono">Line 28</td><td>Total operating expenses</td><td id="sc-l28" class="mono">—</td></tr>
+                  <tr class="total-row"><td class="mono">Line 31</td><td>True Net Schedule C Profit</td><td id="sc-l31" class="mono">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paid 2027 Excel Engine -->
+    <section class="section section-wash" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ready for April 15, 2027? Get the Full 2027 SellerMargin Excel &amp; Sheets Engine</h2>
+          <p>Skip $49/month bookkeeping bloat. One-time purchase with live formulas verified to zero errors — ready to hand straight to your CPA or TurboTax.</p>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card">
+            <div class="tier-lbl">Single-Channel · One-Time</div>
+            <h3>SellerMargin 2027 Profit &amp; Schedule C Engine</h3>
+            <div class="price-num">$39</div>
+            <div class="price-term">One-time payment · Instant Excel &amp; Google Sheets download</div>
+            <ul class="price-list">
+              <li>SKU-Level Profit, Affiliate &amp; Break-Even ROAS Matrix</li>
+              <li>12-Month Sales, Refunds, Fees &amp; Free Sample COGS Ledger</li>
+              <li>Automated IRS Schedule C (Lines 1–31) Rollup Tab</li>
+              <li>2027 Quarterly Estimated Tax (1040-ES) Calculator</li>
+            </ul>
+            <a id="buy-single" href="#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Get Single-Channel Engine ($39)</a>
+          </article>
+
+          <article class="price-card pro">
+            <div class="tier-lbl">Multi-Channel Pro · Best Value</div>
+            <h3>SellerMargin 2027 Pro Bundle + 1099-K Reconciler</h3>
+            <div class="price-num">$59</div>
+            <div class="price-term">One-time payment · TikTok Shop + Etsy + Shopify + Amazon</div>
+            <ul class="price-list">
+              <li>All-in-One Multi-Channel Workbook (4 linked sheets)</li>
+              <li>Dedicated 1099-K Box 1a vs. Bank Payout Reconciliation Tab</li>
+              <li>Etsy Offsite Ads + TikTok Affiliate Sample Deduction Tracker</li>
+              <li>Free 2027 IRS mileage &amp; fee rate updates included</li>
+            </ul>
+            <a id="buy-pro" href="#pricing" target="_blank" rel="noopener noreferrer" class="btn btn-cobalt">Get Multi-Channel Pro Bundle ($59)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026–2027 SellerMargin · For bookkeeping &amp; tax preparation reference; consult a licensed CPA for filing advice.</div>
+      <div><a href="./llms.txt" style="color:inherit;">/llms.txt</a> · <a href="./robots.txt" style="color:inherit;">/robots.txt</a></div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./seller-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
