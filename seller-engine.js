@@ -170,13 +170,13 @@
     let shipping = 0; // Line 27a (Postage & fulfillment)
 
     for (const r of rows) {
-      grossReceipts += Math.abs(pickField(r, ["gross_sales", "order_amount", "item_total", "gross", "order_total", "revenue", "sales", "subtotal"]));
-      returnsAllowances += Math.abs(pickField(r, ["refund_amount", "refund", "return", "chargeback"]));
+      grossReceipts += Math.abs(pickField(r, ["gross_sales", "product_sales", "charges", "order_amount", "item_total", "gross", "order_total", "revenue", "sales", "subtotal"]));
+      returnsAllowances += Math.abs(pickField(r, ["refund_amount", "refunds", "refund", "promotional_rebates", "return", "chargeback"]));
       cogs += Math.abs(pickField(r, ["cogs", "product_cost", "cost_of_goods", "sample_cost"]));
-      advertising += Math.abs(pickField(r, ["ad_spend", "ads", "marketing", "gmv_max"]));
+      advertising += Math.abs(pickField(r, ["ad_spend", "ads", "marketing", "gmv_max", "sponsored_products"]));
       commissions += Math.abs(pickField(r, ["affiliate_commission", "creator_commission", "offsite_ads_fee", "affiliate", "commission", "creator_fee", "offsite_ads"]));
-      platformFees += Math.abs(pickField(r, ["platform_fee", "total_fees", "referral_fee", "transaction_fee", "card_processing_fees", "processing_fee", "fees"]));
-      shipping += Math.abs(pickField(r, ["shipping_cost", "seller_shipping_fee", "postage", "fulfillment", "shipping_label"]));
+      platformFees += Math.abs(pickField(r, ["platform_fee", "selling_fees", "total_fees", "referral_fee", "transaction_fee", "card_processing_fees", "processing_fee", "fees"]));
+      shipping += Math.abs(pickField(r, ["shipping_cost", "fba_fees", "seller_shipping_fee", "postage", "fulfillment", "shipping_label"]));
     }
 
     grossReceipts = round2(grossReceipts);

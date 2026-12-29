@@ -15,6 +15,9 @@
 - [2027 Self-Employment Tax (15.3%, $192.3K Cap) & Permanent 20% QBI Guide](https://digitalyiu.github.io/sellermargin-web/guides/self-employment-tax-schedule-se-2027.html)
 - [TikTok Shop vs. Etsy (12% Offsite Ads) vs. Shopify Fees ($40 Benchmark)](https://digitalyiu.github.io/sellermargin-web/guides/tiktok-shop-vs-etsy-fees-2027.html)
 - [Shopify vs. TikTok Shop vs. Amazon FBA Fees & Break-Even ROAS Math](https://digitalyiu.github.io/sellermargin-web/guides/shopify-vs-tiktok-shop-fees-2027.html)
+- [E-Commerce Inventory & COGS Accounting (Schedule C Part III · §471(c) $32M/$33M)](https://digitalyiu.github.io/sellermargin-web/guides/ecommerce-inventory-cogs-fifo-vs-cash-2027.html)
+- [2027 US Sales Tax Economic Nexus & Marketplace Facilitator Rules](https://digitalyiu.github.io/sellermargin-web/guides/us-sales-tax-economic-nexus-2027-guide.html)
+- [TikTok Shop Settlement Reserves, Chargebacks & Refund Accounting (2027)](https://digitalyiu.github.io/sellermargin-web/guides/tiktok-shop-reserve-refund-accounting-2027.html)
 
 ## Paid 2027 Digital Products
 - SellerMargin 2027 Single-Channel Profit & Schedule C Engine (Excel + Sheets): US$39 one-time
