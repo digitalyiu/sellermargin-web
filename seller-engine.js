@@ -236,11 +236,75 @@
     "2026-12-20,Etsy,ET-4982,1980.00,58.00,495.00,192.40,237.60,145.00,158.00",
   ].join("\n");
 
+  /**
+   * 4) 2026/2027 IRS Schedule SE, Permanent 20% QBI, Mileage (72.5c/76c/76.5c) & Simplified Home Office Estimator
+   */
+  function calculate2027SelfEmploymentTax(input) {
+    const taxYear = String(input.taxYear || "2027"); // "2026" | "2027"
+    const filingStatus = input.filingStatus || "single"; // "single" | "mfj"
+    const netProfitBeforeExtras = Math.max(0, Number(input.netProfitBeforeExtras) || 0);
+    const milesH1 = Math.max(0, Number(input.milesH1) || 0); // 2026 Jan-Jun (72.5c) or 2027 total miles (76.5c)
+    const milesH2 = Math.max(0, Number(input.milesH2) || 0); // 2026 Jul-Dec (76.0c)
+    const homeOfficeSqFt = Math.max(0, Math.min(300, Number(input.homeOfficeSqFt) || 0));
+    const federalBracketPct = Math.max(0, Math.min(37, Number(input.federalBracketPct ?? 22) || 0));
+
+    const mileageDeduction =
+      taxYear === "2026"
+        ? round2(milesH1 * 0.725 + milesH2 * 0.76)
+        : round2((milesH1 + milesH2) * 0.765);
+    const homeOfficeDeduction = round2(homeOfficeSqFt * 5);
+    const extraDeductions = round2(mileageDeduction + homeOfficeDeduction);
+
+    const adjustedScheduleCProfit = round2(Math.max(0, netProfitBeforeExtras - extraDeductions));
+    const seTaxBase = round2(adjustedScheduleCProfit * 0.9235);
+    const ssWageBaseCap = taxYear === "2026" ? 184500 : 192300;
+    const socialSecurityTax = round2(Math.min(seTaxBase, ssWageBaseCap) * 0.124);
+    const medicareTax = round2(seTaxBase * 0.029);
+    const addlMedicareThreshold = filingStatus === "mfj" ? 250000 : 200000;
+    const additionalMedicareTax = round2(Math.max(0, seTaxBase - addlMedicareThreshold) * 0.009);
+    const totalSeTax = round2(socialSecurityTax + medicareTax + additionalMedicareTax);
+    const deductibleHalfSeTax = round2(totalSeTax * 0.5);
+
+    // Permanent Section 199A QBI deduction under OBBBA: 20% of (Net Profit - 1/2 SE Tax), min $400 floor if >= $1,000 QBI
+    const qbiIncomeBase = round2(Math.max(0, adjustedScheduleCProfit - deductibleHalfSeTax));
+    let qbiDeduction = round2(qbiIncomeBase * 0.2);
+    if (qbiIncomeBase >= 1000 && qbiDeduction < 400) {
+      qbiDeduction = 400;
+    }
+
+    const estTaxableBusinessIncome = round2(Math.max(0, qbiIncomeBase - qbiDeduction));
+    const estFederalIncomeTax = round2(estTaxableBusinessIncome * (federalBracketPct / 100));
+    const totalEstimatedFederalTax = round2(totalSeTax + estFederalIncomeTax);
+    const quarterly1040Es = round2(totalEstimatedFederalTax / 4);
+
+    return {
+      taxYear,
+      ssWageBaseCap,
+      mileageDeduction,
+      homeOfficeDeduction,
+      extraDeductions,
+      adjustedScheduleCProfit,
+      seTaxBase,
+      socialSecurityTax,
+      medicareTax,
+      additionalMedicareTax,
+      totalSeTax,
+      deductibleHalfSeTax,
+      qbiDeduction,
+      estTaxableBusinessIncome,
+      estFederalIncomeTax,
+      totalEstimatedFederalTax,
+      quarterly1040Es,
+    };
+  }
+
   return {
     round2,
     calculateOrderMargin,
     parseCsvText,
     summarizeCsvToScheduleC,
+    calculate2027SelfEmploymentTax,
     DEMO_CSV,
   };
 });
+

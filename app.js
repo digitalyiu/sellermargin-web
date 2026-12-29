@@ -113,19 +113,43 @@
     URL.revokeObjectURL(url);
   }
 
-  function init() {
-    $("tab-margin").addEventListener("click", () => {
-      $("tab-margin").classList.add("active");
-      $("tab-csv").classList.remove("active");
-      $("panel-margin").classList.remove("hidden");
-      $("panel-csv").classList.add("hidden");
+  function recalcSeTax() {
+    if (!$("se-profit")) return;
+    const res = eng.calculate2027SelfEmploymentTax({
+      taxYear: $("se-year").value,
+      filingStatus: $("se-status").value,
+      netProfitBeforeExtras: $("se-profit").value,
+      milesH1: $("se-miles-h1").value,
+      milesH2: $("se-miles-h2").value,
+      homeOfficeSqFt: $("se-home-sqft").value,
+      federalBracketPct: $("se-bracket").value,
     });
-    $("tab-csv").addEventListener("click", () => {
-      $("tab-csv").classList.add("active");
-      $("tab-margin").classList.remove("active");
-      $("panel-csv").classList.remove("hidden");
-      $("panel-margin").classList.add("hidden");
-      recalcCsv();
+
+    $("out-se-mileage").textContent = usd(res.mileageDeduction);
+    $("out-se-home").textContent = usd(res.homeOfficeDeduction);
+    $("out-se-adj-profit").textContent = usd(res.adjustedScheduleCProfit);
+    $("out-se-total-se").textContent = usd(res.totalSeTax);
+    $("out-se-qbi").textContent = usd(res.qbiDeduction);
+    $("out-se-qtr").textContent = usd(res.quarterly1040Es);
+
+    $("se-banner").innerHTML = `<strong>${res.taxYear} IRS Summary (SS Cap ${usd(res.ssWageBaseCap)}):</strong> Mileage + Home Office shaved <strong>${usd(res.extraDeductions)}</strong> off Schedule C profit, plus <strong>${usd(res.qbiDeduction)}</strong> permanent 20% QBI deduction &amp; <strong>${usd(res.deductibleHalfSeTax)}</strong> deductible half of SE tax — estimated total federal tax <strong>${usd(res.totalEstimatedFederalTax)}</strong> (${usd(res.quarterly1040Es)}/quarter).`;
+  }
+
+  function switchTab(tabKey) {
+    ["margin", "csv", "se"].forEach((k) => {
+      const btn = $(`tab-${k}`);
+      const panel = $(`panel-${k}`);
+      if (btn) btn.classList.toggle("active", k === tabKey);
+      if (panel) panel.classList.toggle("hidden", k !== tabKey);
+    });
+    if (tabKey === "csv") recalcCsv();
+    if (tabKey === "se") recalcSeTax();
+  }
+
+  function init() {
+    ["margin", "csv", "se"].forEach((k) => {
+      const btn = $(`tab-${k}`);
+      if (btn) btn.addEventListener("click", () => switchTab(k));
     });
 
     ["tiktok", "etsy", "shopify"].forEach((ch) => {
@@ -156,11 +180,19 @@
     });
     $("btn-export-sc").addEventListener("click", exportScheduleCCsv);
 
+    ["se-year", "se-status", "se-profit", "se-miles-h1", "se-miles-h2", "se-home-sqft", "se-bracket"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener("input", recalcSeTax);
+      if (el.tagName === "SELECT") el.addEventListener("change", recalcSeTax);
+    });
+
     if (cfg.checkoutLinks.singleEngine) $("buy-single").href = cfg.checkoutLinks.singleEngine;
     if (cfg.checkoutLinks.proBundle) $("buy-pro").href = cfg.checkoutLinks.proBundle;
 
     setChannel("tiktok");
     recalcCsv();
+    recalcSeTax();
   }
 
   document.addEventListener("DOMContentLoaded", init);

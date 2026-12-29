@@ -1,11 +1,20 @@
 # SellerMargin (2027)
 
-> Free 100% browser-local TikTok Shop, Etsy (including 12%/15% Offsite Ads), and Shopify profit calculators, CSV-to-IRS Schedule C converter, and 2027 Excel/Google Sheets Profit & 1099-K Tax Engine.
+> Free 100% browser-local TikTok Shop, Etsy (including 12%/15% Offsite Ads), and Shopify profit calculators, CSV-to-IRS Schedule C converter, 2027 Self-Employment Tax (15.3% / $192,300 SS cap) & permanent 20% QBI + 76.5¢/mi mileage estimator, and 2027 Excel/Google Sheets Profit & 1099-K Tax Engine.
 
 ## Free Browser Tools (Zero Upload)
-- TikTok Shop Real Profit, Affiliate Commission & Break-Even ROAS Calculator
-- Etsy 2027 Fee & Offsite Ads Margin Calculator
-- 1099-K CSV Payout to IRS Schedule C (Lines 1-31) Converter
+- TikTok Shop, Etsy (12%/15% Offsite Ads) & Shopify True Profit & Break-Even ROAS Calculator (`https://digitalyiu.github.io/sellermargin-web/`)
+- 100% Client-Side 1099-K Payout CSV to IRS Schedule C (Lines 1–31) Converter
+- 2026/2027 Schedule SE Tax, Permanent 20% QBI, Mileage (72.5¢/76¢/76.5¢) & $5/sq ft Home Office Estimator
+
+## Verified 2027 US E-Commerce Tax & Fee Guides
+- [TikTok Shop & Etsy 1099-K to IRS Schedule C Guide](https://digitalyiu.github.io/sellermargin-web/guides/1099k-tiktok-etsy-schedule-c-guide.html)
+- [Why Your Etsy 1099-K Doesn't Match Bank Deposits (Reconciliation)](https://digitalyiu.github.io/sellermargin-web/guides/etsy-1099k-gross-vs-net-reconciliation.html)
+- [TikTok Shop Free Creator Samples & 2027 Form 1040-ES Due Dates](https://digitalyiu.github.io/sellermargin-web/guides/tiktok-free-samples-1040es-2027-guide.html)
+- [2026 Split & 2027 Official IRS Standard Mileage Rate (76.5¢/mi) + Home Office](https://digitalyiu.github.io/sellermargin-web/guides/irs-2027-mileage-home-office-schedule-c.html)
+- [2027 Self-Employment Tax (15.3%, $192.3K Cap) & Permanent 20% QBI Guide](https://digitalyiu.github.io/sellermargin-web/guides/self-employment-tax-schedule-se-2027.html)
+- [TikTok Shop vs. Etsy (12% Offsite Ads) vs. Shopify Fees ($40 Benchmark)](https://digitalyiu.github.io/sellermargin-web/guides/tiktok-shop-vs-etsy-fees-2027.html)
+- [Shopify vs. TikTok Shop vs. Amazon FBA Fees & Break-Even ROAS Math](https://digitalyiu.github.io/sellermargin-web/guides/shopify-vs-tiktok-shop-fees-2027.html)
 
 ## Paid 2027 Digital Products
 - SellerMargin 2027 Single-Channel Profit & Schedule C Engine (Excel + Sheets): US$39 one-time

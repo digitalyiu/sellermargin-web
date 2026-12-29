@@ -84,6 +84,7 @@
         <div class="tabs" role="tablist">
           <button type="button" id="tab-margin" class="tab-btn active">1. True Profit &amp; Break-Even ROAS Calculator</button>
           <button type="button" id="tab-csv" class="tab-btn">2. 1099-K Payout CSV → Schedule C Converter</button>
+          <button type="button" id="tab-se" class="tab-btn">3. 2027 SE Tax, QBI &amp; Mileage (76.5¢) Estimator</button>
         </div>
 
         <!-- TAB 1: Multi-Channel Order Margin Calculator -->
@@ -215,6 +216,69 @@
             </div>
           </div>
         </div>
+
+        <!-- TAB 3: 2027 SE Tax, QBI, Mileage (76.5c) & Home Office Estimator -->
+        <div id="panel-se" class="card hidden">
+          <div class="card-head">
+            <h2>2026 / 2027 Self-Employment Tax, 20% QBI, Mileage &amp; Home Office Estimator</h2>
+            <span class="note">IRS 2027 SS Cap $192,300 · 76.5¢/mi (2027) · Permanent 20% QBI</span>
+          </div>
+
+          <div id="se-banner" class="highlight-banner"></div>
+
+          <div class="grid-2">
+            <div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="field">
+                  <label for="se-year">Tax Year</label>
+                  <select id="se-year">
+                    <option value="2027" selected>2027 (76.5¢/mi · $192.3K cap)</option>
+                    <option value="2026">2026 (72.5¢ H1 / 76¢ H2 · $184.5K cap)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="se-status">Filing Status</label>
+                  <select id="se-status">
+                    <option value="single" selected>Single ($200K Addl Med)</option>
+                    <option value="mfj">Married Joint ($250K Addl Med)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="se-profit">Schedule C Net Profit Before Extras ($)</label>
+                  <input id="se-profit" type="number" step="500" min="0" value="52530" />
+                </div>
+                <div class="field">
+                  <label for="se-bracket">Marginal Federal Bracket (%)</label>
+                  <input id="se-bracket" type="number" step="1" min="0" max="37" value="22" />
+                </div>
+                <div class="field">
+                  <label for="se-miles-h1">Business Miles (2027 Total / 2026 H1)</label>
+                  <input id="se-miles-h1" type="number" step="100" min="0" value="2000" />
+                </div>
+                <div class="field">
+                  <label for="se-miles-h2">2026 H2 Miles (Jul–Dec, 76¢)</label>
+                  <input id="se-miles-h2" type="number" step="100" min="0" value="0" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="se-home-sqft">Dedicated Home Office / Packing Space (sq ft, max 300 @ $5)</label>
+                <input id="se-home-sqft" type="number" step="10" min="0" max="300" value="200" />
+              </div>
+            </div>
+
+            <div>
+              <div class="grid-3">
+                <div class="kpi"><div class="kpi-lbl">Mileage Write-Off</div><div id="out-se-mileage" class="kpi-val val-pos">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Home Office ($5/sf)</div><div id="out-se-home" class="kpi-val val-pos">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Adj. Sched C Profit</div><div id="out-se-adj-profit" class="kpi-val">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Schedule SE Tax</div><div id="out-se-total-se" class="kpi-val val-neg">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">20% QBI Deduction</div><div id="out-se-qbi" class="kpi-val val-pos">—</div></div>
+                <div class="kpi"><div class="kpi-lbl">Quarterly 1040-ES</div><div id="out-se-qtr" class="kpi-val" style="color:var(--cobalt);">—</div></div>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin-top:12px;">2027 Form 1040-ES Federal Due Dates: <strong>Apr 15, 2027</strong> · <strong>Jun 15, 2027</strong> · <strong>Sep 15, 2027</strong> · <strong>Jan 18, 2028</strong> (2026 Q4 final due <strong>Jan 15, 2027</strong>).</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -257,12 +321,41 @@
         </div>
       </div>
     </section>
+
+    <!-- 2027 US E-Commerce Tax & Fee Guides Hub (7 Verified Guides) -->
+    <section class="section" id="guides">
+      <div class="container">
+        <div class="section-head">
+          <h2>2027 E-Commerce Margin &amp; IRS Tax Guides Library (7 Verified Guides)</h2>
+          <p>Updated for Dec 2026 IRS notices (76.5¢/mi 2027 mileage, $192,300 SS cap &amp; permanent 20% QBI) and 2027 TikTok Shop, Etsy &amp; Shopify fees.</p>
+        </div>
+        <div class="grid-2" style="gap:14px;">
+          <div class="card" style="padding:18px;">
+            <h3 style="margin-top:0;">IRS Form 1099-K, Schedule C &amp; 1040-ES Tax Guides</h3>
+            <ul style="line-height:1.9;padding-left:18px;">
+              <li><a href="./guides/1099k-tiktok-etsy-schedule-c-guide.html">TikTok Shop &amp; Etsy 1099-K → IRS Schedule C Lines 1–31 Guide</a></li>
+              <li><a href="./guides/etsy-1099k-gross-vs-net-reconciliation.html">Why Your Etsy 1099-K Doesn't Match Bank Deposits (Reconciliation)</a></li>
+              <li><a href="./guides/tiktok-free-samples-1040es-2027-guide.html">TikTok Shop Free Creator Samples + 2027 Form 1040-ES Due Dates</a></li>
+              <li><a href="./guides/irs-2027-mileage-home-office-schedule-c.html">2026 Split &amp; 2027 IRS Mileage Rate (76.5¢/mi) + $1,500 Home Office</a></li>
+              <li><a href="./guides/self-employment-tax-schedule-se-2027.html">2027 Self-Employment Tax (15.3%, $192.3K Cap) &amp; Permanent 20% QBI</a></li>
+            </ul>
+          </div>
+          <div class="card" style="padding:18px;">
+            <h3 style="margin-top:0;">Platform Fee &amp; Break-Even ROAS Benchmarks</h3>
+            <ul style="line-height:1.9;padding-left:18px;">
+              <li><a href="./guides/tiktok-shop-vs-etsy-fees-2027.html">TikTok Shop vs. Etsy (12% Offsite Ads) vs. Shopify Fees ($40 Order)</a></li>
+              <li><a href="./guides/shopify-vs-tiktok-shop-fees-2027.html">Shopify vs. TikTok Shop vs. Amazon FBA — Break-Even ROAS Math</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
       <div>© 2026–2027 SellerMargin · For bookkeeping &amp; tax preparation reference; consult a licensed CPA for filing advice.</div>
-      <div><a href="./guides/1099k-tiktok-etsy-schedule-c-guide.html" style="color:inherit;">1099-K Schedule C Guide</a> · <a href="./guides/tiktok-shop-vs-etsy-fees-2027.html" style="color:inherit;">TikTok vs. Etsy Fees 2027</a> · <a href="./guides/tiktok-free-samples-1040es-2027-guide.html" style="color:inherit;">Free Samples &amp; 1040-ES</a> · <a href="./guides/irs-2027-mileage-home-office-schedule-c.html" style="color:inherit;">2027 Mileage (76.5¢) &amp; Home Office</a> · <a href="./llms.txt" style="color:inherit;">/llms.txt</a> · <a href="./robots.txt" style="color:inherit;">/robots.txt</a></div>
+      <div><a href="#guides" style="color:inherit;">All 7 Tax &amp; Fee Guides</a> · <a href="./guides/1099k-tiktok-etsy-schedule-c-guide.html" style="color:inherit;">1099-K Schedule C</a> · <a href="./guides/irs-2027-mileage-home-office-schedule-c.html" style="color:inherit;">2027 Mileage (76.5¢)</a> · <a href="./guides/self-employment-tax-schedule-se-2027.html" style="color:inherit;">SE Tax &amp; 20% QBI</a> · <a href="./llms.txt" style="color:inherit;">/llms.txt</a> · <a href="./robots.txt" style="color:inherit;">/robots.txt</a></div>
     </div>
   </footer>
 
