@@ -276,6 +276,9 @@
                 <div class="kpi"><div class="kpi-lbl">Quarterly 1040-ES</div><div id="out-se-qtr" class="kpi-val" style="color:var(--cobalt);">—</div></div>
               </div>
               <p style="font-size:12px;color:var(--muted);margin-top:12px;">2027 Form 1040-ES Federal Due Dates: <strong>Apr 15, 2027</strong> · <strong>Jun 15, 2027</strong> · <strong>Sep 15, 2027</strong> · <strong>Jan 18, 2028</strong> (2026 Q4 final due <strong>Jan 15, 2027</strong>).</p>
+              <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" id="btn-copy-se" class="btn btn-outline btn-sm">Copy 2027 Tax Summary (for CPA / Notes)</button>
+              </div>
             </div>
           </div>
         </div>
@@ -328,6 +331,10 @@
         <div class="section-head">
           <h2>2027 E-Commerce Margin &amp; IRS Tax Guides Library (12 Verified Guides)</h2>
           <p>Updated for Dec 2026 IRS notices (76.5¢/mi 2027 mileage, $2,000 1099-NEC OBBBA threshold, $192,300 SS cap, $33M Section 471(c) &amp; permanent 20% QBI) and 2027 TikTok Shop, Etsy &amp; Shopify fees.</p>
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <input id="sm-guide-search" type="search" placeholder="Filter guides (e.g. 1099-NEC, 76.5, GMV Max, Etsy, QBI, COGS, Nexus)..." aria-label="Search tax and fee guides" style="flex:1;min-width:240px;max-width:480px;padding:9px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);font-size:14px;background:var(--surface);" />
+            <span id="sm-guide-count" class="mono" style="font-size:12px;color:var(--muted);">12 / 12</span>
+          </div>
         </div>
         <div class="grid-2" style="gap:14px;">
           <div class="card" style="padding:18px;">

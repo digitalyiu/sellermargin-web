@@ -187,6 +187,43 @@
       if (el.tagName === "SELECT") el.addEventListener("change", recalcSeTax);
     });
 
+    const copySeBtn = $("btn-copy-se");
+    if (copySeBtn) {
+      copySeBtn.addEventListener("click", async () => {
+        const year = $("se-year").value;
+        const summary = [
+          `[SellerMargin ${year} IRS Tax Summary]`,
+          `Mileage Write-Off: ${$("out-se-mileage").textContent} | Simplified Home Office: ${$("out-se-home").textContent}`,
+          `Adjusted Schedule C Profit: ${$("out-se-adj-profit").textContent}`,
+          `Estimated Schedule SE Tax: ${$("out-se-total-se").textContent} | Permanent 20% QBI Deduction: ${$("out-se-qbi").textContent}`,
+          `Quarterly Form 1040-ES Set-Aside: ${$("out-se-qtr").textContent}/quarter`,
+          `Calculator: https://digitalyiu.github.io/sellermargin-web/`,
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(summary);
+          const orig = copySeBtn.textContent;
+          copySeBtn.textContent = "Copied!";
+          setTimeout(() => { copySeBtn.textContent = orig; }, 1600);
+        } catch {}
+      });
+    }
+
+    const smGuideSearch = $("sm-guide-search");
+    if (smGuideSearch) {
+      smGuideSearch.addEventListener("input", () => {
+        const q = (smGuideSearch.value || "").trim().toLowerCase();
+        const items = document.querySelectorAll("#guides li");
+        let shown = 0;
+        items.forEach((li) => {
+          const match = !q || li.textContent.toLowerCase().includes(q);
+          li.style.display = match ? "" : "none";
+          if (match) shown += 1;
+        });
+        const countEl = $("sm-guide-count");
+        if (countEl) countEl.textContent = `${shown} / ${items.length}`;
+      });
+    }
+
     if (cfg.checkoutLinks.singleEngine) $("buy-single").href = cfg.checkoutLinks.singleEngine;
     if (cfg.checkoutLinks.proBundle) $("buy-pro").href = cfg.checkoutLinks.proBundle;
 
