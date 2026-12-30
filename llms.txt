@@ -18,7 +18,9 @@
 - [E-Commerce Inventory & COGS Accounting (Schedule C Part III · §471(c) $32M/$33M)](https://digitalyiu.github.io/sellermargin-web/guides/ecommerce-inventory-cogs-fifo-vs-cash-2027.html)
 - [2027 US Sales Tax Economic Nexus & Marketplace Facilitator Rules](https://digitalyiu.github.io/sellermargin-web/guides/us-sales-tax-economic-nexus-2027-guide.html)
 - [TikTok Shop Settlement Reserves, Chargebacks & Refund Accounting (2027)](https://digitalyiu.github.io/sellermargin-web/guides/tiktok-shop-reserve-refund-accounting-2027.html)
+- [Form 1099-NEC for TikTok Shop Creators & Retainers (2027 Filing — NEW $2,000 OBBBA Threshold)](https://digitalyiu.github.io/sellermargin-web/guides/1099-nec-tiktok-creators-2027-guide.html)
+- [TikTok Shop GMV Max Target ROAS & Profit Contribution Math (2027)](https://digitalyiu.github.io/sellermargin-web/guides/tiktok-shop-gmv-max-roas-2027-guide.html)
 
-## Paid 2027 Digital Products
-- SellerMargin 2027 Single-Channel Profit & Schedule C Engine (Excel + Sheets): US$39 one-time
+## Paid 2027 Digital Products (5-Sheet Formula-Verified Excel + Sheets)
+- SellerMargin 2027 Single-Channel Profit & Schedule C Engine (incl. 76.5¢ Mileage, $192.3K SS Cap & 20% QBI): US$39 one-time
 - SellerMargin 2027 Multi-Channel Pro Bundle + 1099-K Reconciler: US$59 one-time
