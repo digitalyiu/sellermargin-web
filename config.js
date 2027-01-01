@@ -3,9 +3,9 @@
  */
 window.SELLERMARGIN_CONFIG = {
   brandName: "SellerMargin",
-  contactEmail: "hello@example.com",
+  contactEmail: "support@aipaydigital.com",
   checkoutLinks: {
-    singleEngine: "https://gumroad.com/", // Replace with your Payhip or Gumroad product URL ($39)
-    proBundle: "https://gumroad.com/",    // Replace with your Payhip or Gumroad bundle URL ($59)
+    singleEngine: "https://gumroad.com/", // Replace with your $19 flat Gumroad or Etsy product URL
+    proBundle: "https://gumroad.com/",    // Replace with your live Gumroad/Payhip bundle URL
   },
 };
